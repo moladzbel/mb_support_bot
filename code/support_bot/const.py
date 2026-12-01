@@ -1,6 +1,5 @@
 import enum
 
-
 MSG_TEXT_LIMIT = 4096
 
 # Fixed service account Telegram substitutes as the sender for anonymous group admins

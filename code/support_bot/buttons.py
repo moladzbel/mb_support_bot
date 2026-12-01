@@ -12,11 +12,15 @@ from aiogram.filters.callback_data import CallbackData
 from aiogram.types import InlineKeyboardButton
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
-from .admin_actions import admin_broadcast_start, bot_settings, del_old_topics, toggle_ban
+from .admin_actions import (
+    admin_broadcast_start,
+    bot_settings,
+    del_old_topics,
+    toggle_ban,
+)
 from .const import MSG_TEXT_LIMIT, AdminBtn, ButtonMode, MenuMode
 from .informing import handle_error, log
 from .utils import may_use_admin_actions, save_for_destruction
-
 
 if TYPE_CHECKING:
     from .bot import SupportBot
@@ -72,7 +76,7 @@ class Button:
             self.mode = ButtonMode.LINK
         elif 'file' in self.content:
             self.mode = ButtonMode.FILE
-        elif any([isinstance(v, dict) and 'label' in v for v in self.content.values()]):
+        elif any(isinstance(v, dict) and 'label' in v for v in self.content.values()):
             self.mode = ButtonMode.MENU
         elif 'subject' in self.content:
             self.mode = ButtonMode.SUBJECT
@@ -228,11 +232,11 @@ async def set_subject(bot: 'SupportBot', user: agtypes.Chat, menuitem: dict) -> 
     answer = answer or f'Please write your question about "{menuitem["label"]}"'
     usrmsg = await bot.send_message(user.id, text=answer)
 
-    if tguser := await bot.db.tguser.get(user=user):
-        if tguser.thread_id and tguser.subject != newsubj:
-            await bot.db.tguser.update(user.id, subject=newsubj)
-            answer = 'The user changed subject to <b>' + newsubj + '</b>'
-            await bot.send_message(group_id, answer, message_thread_id=tguser.thread_id)
+    tguser = await bot.db.tguser.get(user=user)
+    if tguser and tguser.thread_id and tguser.subject != newsubj:
+        await bot.db.tguser.update(user.id, subject=newsubj)
+        answer = 'The user changed subject to <b>' + newsubj + '</b>'
+        await bot.send_message(group_id, answer, message_thread_id=tguser.thread_id)
 
     return usrmsg
 

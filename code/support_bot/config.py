@@ -5,7 +5,6 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .const import SendMode
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 Hours = Annotated[int, Field(ge=1, le=47)]

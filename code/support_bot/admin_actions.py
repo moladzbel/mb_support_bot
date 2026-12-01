@@ -3,7 +3,11 @@ from typing import Any
 
 import aiogram.types as agtypes
 from aiogram import Dispatcher
-from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError, TelegramRetryAfter
+from aiogram.exceptions import (
+    TelegramBadRequest,
+    TelegramForbiddenError,
+    TelegramRetryAfter,
+)
 from aiogram.filters.callback_data import CallbackData
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
@@ -221,7 +225,7 @@ async def admin_broadcast_finish(call: agtypes.CallbackQuery, state: FSMContext,
                 except TelegramForbiddenError:
                     forbidden_count += 1
                     break
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     await bot.log_error(exc, traceback=False)
                     break
 

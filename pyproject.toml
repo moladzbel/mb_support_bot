@@ -16,5 +16,5 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "ruff==0.15.22",
+    "ruff==0.17.6",
 ]

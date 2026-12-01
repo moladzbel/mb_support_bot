@@ -13,6 +13,13 @@ if TYPE_CHECKING:
     from .bot import SupportBot
 
 
+def utcnow() -> datetime.datetime:
+    """
+    Current UTC time without tzinfo, as stored in the DB
+    """
+    return datetime.datetime.now(datetime.UTC).replace(tzinfo=None)
+
+
 async def may_use_admin_actions(bot: 'SupportBot', user: agtypes.User) -> bool:
     """
     Check the user is allowed to use admin actions: anyone in the admin group
@@ -120,7 +127,7 @@ async def destruct_messages(bots: list['SupportBot']) -> None:
             if val := getattr(bot.cfg, var):
                 error_reported = False
                 by_bot = var == 'destruct_bot_messages_for_user'
-                now = datetime.datetime.utcnow()
+                now = utcnow()
                 before = now - datetime.timedelta(hours=val)
                 deadline = now - datetime.timedelta(hours=48)
                 msgs = await bot.db.msgtodel.get_many(before, by_bot)
@@ -134,7 +141,7 @@ async def destruct_messages(bots: list['SupportBot']) -> None:
                     except TelegramBadRequest:
                         undeletable += 1
                         to_remove.append(msg)
-                    except Exception as exc:
+                    except Exception as exc:  # noqa: BLE001
                         if msg.sent_at <= deadline:
                             undeletable += 1
                             to_remove.append(msg)

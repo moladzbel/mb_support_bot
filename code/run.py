@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+import asyncio
 import logging
 import os
 import subprocess
@@ -7,15 +8,16 @@ from datetime import datetime
 from logging.handlers import TimedRotatingFileHandler
 from pathlib import Path
 
-import asyncio
+from aiogram import Dispatcher
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from dotenv import load_dotenv
-from aiogram import Dispatcher
-
 from support_bot import (
-    SupportBot, destruct_messages, register_handlers, stats_to_admin_chat, sweep_user_locks,
+    SupportBot,
+    destruct_messages,
+    register_handlers,
+    stats_to_admin_chat,
+    sweep_user_locks,
 )
-
 
 BASE_DIR = Path(__file__).resolve().parent
 BOTS = ()
@@ -91,7 +93,7 @@ def cmd_makemigrations() -> None:
             db_url = bot.cfg.db_url
 
     subprocess.run([sys.executable, '-m', 'alembic', 'revision', '--autogenerate', '-m', message],
-                   env={**os.environ, 'MBSB_SQLALCHEMY_URL': db_url}, cwd=BASE_DIR)
+                   env={**os.environ, 'MBSB_SQLALCHEMY_URL': db_url}, cwd=BASE_DIR, check=True)
 
 
 def cmd_migrate() -> None:
@@ -102,7 +104,7 @@ def cmd_migrate() -> None:
         if 'sql' in bot.cfg.db_engine.lower():
             logger.info('Migrating DB for %s', bot.name)
             subprocess.run([sys.executable, '-m', 'alembic', 'upgrade', 'head'],
-                           env={**os.environ, 'MBSB_SQLALCHEMY_URL': bot.cfg.db_url}, cwd=BASE_DIR)
+                           env={**os.environ, 'MBSB_SQLALCHEMY_URL': bot.cfg.db_url}, cwd=BASE_DIR, check=True)
 
     logger.info('Migrating done')
 
@@ -119,7 +121,7 @@ async def start_jobs(bots: list[SupportBot]) -> None:
 def main() -> None:
     setup_logger(log_path=BASE_DIR / '..' / 'shared' / 'support_bot.log')
 
-    if not os.environ.get('IS_DOCKER', False):
+    if not os.environ.get('IS_DOCKER'):
         load_dotenv(BASE_DIR / '../.env')
 
     init_bots()

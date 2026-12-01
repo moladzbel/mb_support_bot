@@ -1,2 +1,4 @@
+extend-exclude = ["code/alembic/versions"]
+
 [lint.per-file-ignores]
 "__init__.py" = ['F401']

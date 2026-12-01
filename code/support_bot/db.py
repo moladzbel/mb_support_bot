@@ -12,7 +12,7 @@ from sqlalchemy.orm import declarative_base
 from sqlalchemy.sql import false
 
 from .const import ActionName
-
+from .utils import utcnow
 
 Base = declarative_base()
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -170,7 +170,7 @@ class SqlTgUser(SqlRepo):
 
     async def get_olds(self) -> Sequence[SaRow]:
         async with self.engine.begin() as conn:
-            ago = datetime.datetime.utcnow() - datetime.timedelta(weeks=2)
+            ago = utcnow() - datetime.timedelta(weeks=2)
             query = sa.select(TgUsers).where(TgUsers.last_user_msg_at <= ago)
 
             result = await conn.execute(query)
@@ -232,7 +232,7 @@ class SqlMessageToDelete(SqlRepo):
         Remember new message
         """
         if chat_id:  # special case when the message was copied
-            vals = {'chat_id': chat_id, 'sent_at': datetime.datetime.utcnow(), 'by_bot': True}
+            vals = {'chat_id': chat_id, 'sent_at': utcnow(), 'by_bot': True}
         else:  # the usual full message object
             vals = {'chat_id': msg.chat.id, 'sent_at': msg.date, 'by_bot': msg.from_user.is_bot}
 

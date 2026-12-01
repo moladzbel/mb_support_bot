@@ -2,20 +2,21 @@
 Work with Google Sheets
 """
 import string
-from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
 import aiogram.types as agtypes
 import gspread_asyncio
-from gspread_asyncio import (
-    AsyncioGspreadClient, AsyncioGspreadSpreadsheet, AsyncioGspreadWorksheet,
-)
 from gspread.exceptions import SpreadsheetNotFound, WorksheetNotFound
 from gspread.utils import ValueInputOption
+from gspread_asyncio import (
+    AsyncioGspreadClient,
+    AsyncioGspreadSpreadsheet,
+    AsyncioGspreadWorksheet,
+)
 from sqlalchemy.engine.row import Row as SaRow
 
 from .const import MsgType
-from .utils import determine_msg_type, make_short_user_info
+from .utils import determine_msg_type, make_short_user_info, utcnow
 
 if TYPE_CHECKING:
     from .bot import SupportBot
@@ -84,7 +85,7 @@ async def _ensure_worksheet(doc: AsyncioGspreadSpreadsheet) -> AsyncioGspreadWor
     """
     Get or reate a worksheet with correct columns
     """
-    now = datetime.utcnow()
+    now = utcnow()
     name = f'{now.year}-{now.month}'
     try:
         sheet = await doc.worksheet(name)

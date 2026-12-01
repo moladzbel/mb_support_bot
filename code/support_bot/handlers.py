@@ -11,18 +11,32 @@ from aiogram.types import ReactionTypeEmoji, ReplyParameters
 from sqlalchemy.engine.row import Row as SaRow
 
 from .admin_actions import (
-    BroadcastForm, admin_broadcast_ask_confirm, admin_broadcast_cancel, admin_broadcast_finish,
+    BroadcastForm,
+    admin_broadcast_ask_confirm,
+    admin_broadcast_cancel,
+    admin_broadcast_finish,
 )
 from .buttons import (
-    CBD, admin_btn_handler, build_ban_menu, send_new_msg_with_keyboard, user_btn_handler,
+    CBD,
+    admin_btn_handler,
+    build_ban_menu,
+    send_new_msg_with_keyboard,
+    user_btn_handler,
 )
-from .informing import handle_error, log, save_admin_message, save_user_message
 from .const import SendMode
 from .filters import (
-    ACommandFilter, AdminMessageForUser, BtnInAdminGroup, BtnInPrivateChat, BotMention,
-    GroupChatCreatedFilter, InAdminGroup, InAdminGroupTopic, NewChatMembersFilter,
+    ACommandFilter,
+    AdminMessageForUser,
+    BotMention,
+    BtnInAdminGroup,
+    BtnInPrivateChat,
+    GroupChatCreatedFilter,
+    InAdminGroup,
+    InAdminGroupTopic,
+    NewChatMembersFilter,
     PrivateChatFilter,
 )
+from .informing import handle_error, log, save_admin_message, save_user_message
 from .utils import make_user_info, may_use_admin_actions, save_for_destruction
 
 if TYPE_CHECKING:
@@ -235,7 +249,7 @@ async def admin_message(msg: agtypes.Message, *args, **kwargs) -> None:
         return
 
     reply_params = None
-    if bot.cfg.mirror_replies and msg.reply_to_message:
+    if bot.cfg.mirror_replies and msg.reply_to_message:  # noqa: SIM102
         if mapping := await db.msgmap.get(msg.reply_to_message.message_id):
             reply_params = ReplyParameters(message_id=mapping.user_msg_id,
                                            allow_sending_without_reply=True)

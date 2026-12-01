@@ -44,7 +44,7 @@ def handle_error(func: Callable) -> Callable:
             await msg.bot.log_error(exc, traceback=False)
             if 'not enough rights to create a topic' in exc.message:
                 await report_cant_create_topic(msg)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             await msg.bot.log_error(exc)
 
     wrapper.__name__ = func.__name__
@@ -145,5 +145,5 @@ async def stats_to_admin_chat(bots: list['SupportBot']) -> None:
     for bot in bots:
         try:
             await _report_stats(bot)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             await bot.log_error(exc)

@@ -81,7 +81,8 @@ If an admin sent something wrong to a user, reply to that message with `/del` in
 
 ## Hacking
 
-- Statically check the code: `ruff check .` (`pip install ruff` first)
-- Run without docker: create venv, install requirements.txt, and run the bot as `python code/run.py`
-- Create migration scripts after changing DB schema: `cd code; python run.py makemigrations`
-- Apply migration scripts to all the enabled bot databases: `cd code; python run.py migrate`
+- Install dependencies with [uv](https://docs.astral.sh/uv/): `uv sync`
+- Statically check the code: `uv run ruff check .`
+- Run without docker: `uv run code/run.py`
+- Create migration scripts after changing DB schema: `cd code; uv run run.py makemigrations`
+- Apply migration scripts to all the enabled bot databases: `cd code; uv run run.py migrate`
